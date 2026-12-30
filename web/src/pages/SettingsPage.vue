@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { get, post, put, type Settings } from '../api';
+import SiteFooter from '../components/SiteFooter.vue';
 import UpdateCard from '../components/UpdateCard.vue';
 import { session } from '../session';
 import { message } from '../text';
@@ -78,4 +79,5 @@ async function logout() {
         <p v-if="session.demo" class="card pad">In der Vorführung gibt es nichts einzustellen: Die Drohnen sind erfunden, nach UAV-BOS geht nichts.</p>
         <p class="hint">Abgesucht-Karte {{ session.version }}. Karte: © OpenStreetMap-Mitwirkende. Höhendaten für Bäume und Gebäude: LGLN, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, daraus berechnet.</p>
     </main>
+    <SiteFooter />
 </template>

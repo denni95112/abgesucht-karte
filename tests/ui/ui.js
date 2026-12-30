@@ -21,7 +21,7 @@ async function until(name, check, seconds = 20) {
 
 (async () => {
     const data = mkdtempSync(path.join(tmpdir(), 'seen-ui-'));
-    const program = path.join(__dirname, '../../src/SeenMap.Server/bin/Release/net10.0/Abgesucht.dll');
+    const program = path.join(__dirname, '../../src/SeenMap.Server/bin/Debug/net10.0/Abgesucht.dll');
     let server;
     const startServer = async () => {
         server = spawn('dotnet', [program, '--demo', `--data=${data}`, `--urls=${base}`], { stdio: 'ignore' });
