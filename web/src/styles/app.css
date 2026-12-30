@@ -1,0 +1,123 @@
+/* Pages of this program. Colours and controls come from ui.css, which is shared with the other two projects */
+:root {
+    --rail: 98px;
+}
+
+/* ---- Navigation: narrow, the map needs the space ---- */
+.app-nav { position: fixed; inset: 0 auto 0 0; z-index: 1200; width: var(--rail); display: flex; flex-direction: column; gap: 4px; padding: 10px 6px; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; }
+.app-nav .nav-item { flex-direction: column; justify-content: center; gap: 3px; min-height: 62px; padding: 4px 2px; font-size: 13px; line-height: 1.2; text-align: center; }
+.app-nav .icon { width: 24px; height: 24px; }
+.demo-note { margin: 0; padding: 7px 14px; background: var(--act-soft); color: var(--act); font-size: 15px; text-align: center; }
+.page-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px 0; }
+.page { max-width: 1240px; }
+.link { padding: 0; min-height: 32px; border: 0; background: none; color: var(--act); font-weight: 600; text-decoration: underline; }
+summary { min-height: 44px; display: list-item; align-content: center; font-weight: 600; cursor: pointer; }
+
+/* ---- Map ---- */
+.map-frame { position: relative; display: grid; min-width: 0; }
+.map { min-height: 320px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunken); }
+.map-fit { position: absolute; top: 10px; right: 10px; z-index: 1000; }
+.map-box { position: absolute; left: 10px; bottom: 34px; z-index: 1000; width: min(360px, calc(100% - 20px)); display: grid; gap: 8px; justify-items: start; }
+.map-box.stack { justify-items: stretch; gap: 12px; }
+.map-frame.choosing .map { cursor: crosshair; outline: 4px solid var(--act); outline-offset: -4px; }
+/* The squares are the truth, no soft edges between them */
+.seen-picture { image-rendering: pixelated; }
+.field-edge { stroke: #16232C; stroke-opacity: .55; stroke-width: 1.2px; }
+.field-edge.chosen { stroke-opacity: 1; stroke-width: 4px; }
+.area-edge { stroke: #16232C; stroke-width: 3px; }
+.gap-edge { stroke: #16232C; stroke-width: 4px; stroke-dasharray: 3 7; stroke-linecap: round; }
+.draw-edge { stroke: #005387; stroke-width: 4px; fill: #005387; fill-opacity: .12; }
+.view-edge { stroke: #005387; stroke-width: 3px; fill: #fff; fill-opacity: .16; }
+.view-edge.weak { stroke-dasharray: 7 7; }
+.field-name { display: grid; justify-items: center; width: 72px; margin: -19px 0 0 -36px; color: #111; font: 600 13px/1.25 var(--text); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.field-name b { font-size: 15px; font-weight: 700; }
+.map-corner.chosen { box-shadow: 0 0 0 2px #111, 0 0 0 7px rgb(255 196 0 / .85); }
+.map-corner { display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid #fff; border-radius: 50%; background: #005387; color: #fff; font: 700 16px var(--text); box-shadow: 0 0 0 2px #111; }
+.map-drone { position: relative; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid #fff; border-radius: 50%; background: #005387; box-shadow: 0 0 0 2px #111; }
+.map-drone.old { background: #6B7C87; }
+.map-drone i { position: absolute; inset: -17px 0 0; height: 48px; margin-top: 1px; }
+.map-drone i::before { content: ""; position: absolute; left: 50%; top: 0; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom: 10px solid #111; }
+.map-spot { width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid #111; border-radius: 50%; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; }
+.map-name { padding: 1px 7px; border: 1px solid #111; color: #111; font: 600 14px var(--text); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.legend i { flex: none; width: 26px; height: 15px; border: 1px solid var(--edge); }
+/* The colours of the picture, see Picture.cs */
+.key-seen, .is-seen { background: #84CEA2; }
+.key-faint, .is-faint { background: repeating-linear-gradient(135deg, #C6703C 0 4px, #F3DFD3 4px 8px); }
+.key-faint-only { background: repeating-linear-gradient(135deg, #84CEA2 0 4px, #EDF6F0 4px 8px); }
+.key-open { background: #C6703C; }
+.key-hidden, .is-hidden { background: repeating-linear-gradient(45deg, #5B646D 0 3px, #C9CED2 3px 7px); }
+.is-rest { flex: 1; }
+.legend .key-view { border: 3px solid #005387; }
+:root[data-theme="dark"] .legend .key-view { border-color: var(--act); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .legend .key-view { border-color: var(--act); } }
+
+/* ---- Search ---- */
+.result h1 { font-size: clamp(26px, 6vw, 33px); font-variant-numeric: tabular-nums; }
+.result ul { display: grid; gap: 7px; padding-left: 20px; }
+.seen-bar { display: flex; height: 14px; margin: 8px 0; border: 1px solid var(--edge); border-radius: 7px; background: #C6703C; overflow: hidden; }
+.gaps, .taking { display: grid; gap: 7px; justify-items: stretch; }
+.taking .link { justify-self: start; }
+.gaps h2 { font-size: 17px; }
+.gap { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 4px 14px; text-align: left; border: 1px solid var(--edge); border-radius: var(--radius-s); background: var(--surface); font-variant-numeric: tabular-nums; }
+.gap span { flex: none; }
+.gap:hover { background: var(--sunken); }
+.gap[aria-pressed="true"], .field-key[aria-pressed="true"] { border-color: var(--act); box-shadow: inset 0 0 0 2px var(--act); }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.field-key { display: grid; justify-items: center; align-content: center; min-height: 50px; padding: 2px; border: 1px solid var(--edge); border-radius: var(--radius-s); background: var(--surface); font-size: 14px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.field-key strong { font-size: 16px; }
+.field-key.full, .field-key.done { background: var(--ok-soft); color: var(--ok); }
+.field-key.none { background: var(--air-soft); }
+.field-key.feet { background: repeating-linear-gradient(45deg, var(--line) 0 3px, var(--surface) 3px 9px); }
+.field-key.feet strong, .field-key.feet span { padding: 0 4px; border-radius: 4px; background: var(--surface); }
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.drone { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; }
+.drone + .drone { border-top: 1px solid var(--line); }
+.drone > div { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+.drone strong { overflow-wrap: anywhere; }
+.drone .link { flex: none; }
+.drone .state { border-radius: 9px; }
+.choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.choice button.chip { justify-content: center; padding: 6px 8px; text-align: center; }
+.choice.ago { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ---- Live ---- */
+/* Everything fits on the screen, only the column on the left scrolls */
+#app:has(.live-page) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.live-page { flex: 1; width: 100%; min-height: 0; max-width: none; padding: 12px; gap: 12px; }
+.live-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 410px) minmax(0, 1fr); gap: 12px; }
+.live-side { display: grid; align-content: start; gap: 12px; min-width: 0; overflow-y: auto; }
+.change > summary { display: flex; align-items: center; min-height: 50px; padding: 4px 18px; }
+.change > .pad { border-top: 1px solid var(--line); }
+
+/* ---- Settings ---- */
+.settings { max-width: 860px; }
+.settings .cols { align-items: end; }
+
+@media (max-width: 899px) {
+    .app-nav { inset: auto 0 0; width: auto; flex-direction: row; gap: 0; padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px)); border-right: 0; border-top: 1px solid var(--line); overflow: hidden; }
+    .app-nav .nav-item { flex: 1 1 0; min-width: 0; min-height: 56px; font-size: 12px; letter-spacing: -.01em; }
+}
+@media (max-width: 860px), (max-height: 560px) {
+    #app:has(.live-page) { height: auto; }
+    .live-side { overflow: visible; }
+    .live-stage .map { min-height: 420px; }
+}
+@media (max-width: 860px) {
+    .live-stage { grid-template-columns: minmax(0, 1fr); }
+    /* The first thing to do is a tap on the map */
+    .map-side { order: -1; }
+    .live-stage .map { min-height: 46vh; }
+}
+.map-side { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+/* Must not scroll away, on a phone the result is longer than the screen */
+.notices { position: sticky; top: 0; z-index: 1100; display: grid; gap: 8px; }
+/* On a phone the map is too small for a box on it */
+@media (max-width: 860px) {
+    .map-box { position: static; width: auto; margin-top: 10px; }
+}
+
+/* ---- Updates ---- */
+.nav-new { padding: 1px 7px; border-radius: 9px; background: var(--act); color: var(--act-ink); font-size: 11px; font-weight: 700; }
+.update-notes { max-height: 260px; margin: 6px 0 0; overflow-y: auto; white-space: pre-wrap; font-size: 15px; }

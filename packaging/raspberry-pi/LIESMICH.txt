@@ -1,0 +1,24 @@
+Abgesucht-Karte für den Raspberry Pi (4 oder 5, 64-Bit)
+=======================================================
+
+Erprobung. Die Karte zeigt, was im Bild der Drohnen war, nicht ob dort jemand ist.
+Ob ein Gebiet als abgesucht gilt, entscheidet die Einsatzleitung.
+
+Einrichten (Raspberry Pi OS 64-Bit, Debian 12 oder neuer)
+    tar xzf abgesucht-*-linux-arm64.tar.gz
+    cd abgesucht-*-linux-arm64
+    sudo ./install.sh
+
+Danach im Browser die angezeigte Adresse öffnen, ein Passwort festlegen und unter "Einstellungen"
+die Adresse und den Key von UAV-BOS eintragen. Das Programm startet ab jetzt mit dem Pi.
+
+Aktualisieren: neue Version entpacken und dort noch einmal sudo ./install.sh. Einstellungen und Suchen bleiben.
+Entfernen:     sudo ./install.sh --remove
+Protokoll:     sudo journalctl -u abgesucht -n 50
+Sichern:       sudo systemctl stop abgesucht, /var/lib/abgesucht kopieren, danach sudo systemctl start abgesucht.
+               Der Ordner enthält den Key von UAV-BOS.
+Zurückspielen: zuerst sudo systemctl stop abgesucht, sonst überschreibt das laufende Programm die Sicherung.
+               Alles in /var/lib/abgesucht löschen, die Sicherung hineinkopieren, dann noch einmal sudo ./install.sh
+Anderer Port:  Urls=http://*:8080 in /etc/default/abgesucht, dann sudo systemctl restart abgesucht
+Internet:      für die Karte im Hintergrund und einmal je Gegend für die Höhendaten (Bäume und Gebäude). UAV-BOS sowieso.
+Vorführung:    ./Abgesucht --demo --urls=http://*:5101 zeigt erfundene Drohnen.

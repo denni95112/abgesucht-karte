@@ -1,0 +1,24 @@
+[Unit]
+Description=Abgesucht-Karte
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+User=abgesucht
+Group=abgesucht
+ExecStart=/opt/abgesucht/Abgesucht --data=/var/lib/abgesucht
+# Anderer Port: Urls=http://*:8080 in /etc/default/abgesucht
+EnvironmentFile=-/etc/default/abgesucht
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/abgesucht
+
+[Install]
+WantedBy=multi-user.target

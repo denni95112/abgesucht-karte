@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SeenMap.Core/SeenMap.Core.csproj" />
+    <Project Path="src/SeenMap.Server/SeenMap.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SeenMap.Core.Tests/SeenMap.Core.Tests.csproj" />
+    <Project Path="tests/SeenMap.Server.Tests/SeenMap.Server.Tests.csproj" />
+  </Folder>
+</Solution>
