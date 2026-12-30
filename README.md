@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Beta: noch nicht für den Einsatz gedacht.** Bitte testet das Programm bei Diensten und Übungen. Es gibt keine Garantie, dass es fehlerfrei läuft oder dass die Zahlen stimmen.
+
 # Abgesucht-Karte
 
 Was haben die Kameras der Drohnen wirklich gesehen, und wo ist noch eine Lücke? Das Programm rechnet aus Position, Blickrichtung und Zoom aller Drohnen mit, welcher Boden im Bild war und wie gut.
